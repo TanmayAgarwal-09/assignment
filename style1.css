@@ -1,0 +1,438 @@
+* {
+    margin: 0px;
+    top: 0px;
+}
+
+.top-bar {
+    height: 45px;
+    background-color: rgb(0, 0, 0);
+}
+
+.top-bar .box {
+    width: 90%;
+
+    /* justify-content: center; */
+    margin-left: 20px;
+    display: flex;
+
+}
+
+.top-bar .box img {
+    height: 30px;
+    width: 30px;
+    padding: 5px;
+    display: inline-block;
+    /* text-shadow: 0 0 10px #d713fa, 0 0 20px #d713fa, 0 0 30px #d713fa;  */
+}
+
+#phone {
+    margin-left: 780px;
+
+    .kaushan-script-regular {
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+
+}
+
+#mail {
+    .kaushan-script-regular {
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    margin-left: 223px;
+    ;
+}
+
+#phone:hover {
+    /* all: unset; */
+    /* resets everything */
+    pointer-events: auto;
+    /* keeps it clickable */
+    color: inherit;
+}
+
+.top-bar .box h4 {
+    .kaushan-script-regular {
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    margin-top: 10px;
+    display: inline-block;
+
+
+    margin-left: auto;
+    color: white;
+    font-weight: bolder;
+
+}
+
+
+
+.top-bar img {
+    height: 30px;
+    width: 30px;
+
+}
+
+.top-bar .box img:hover {
+    width: 40px;
+    height: 40px;
+    box-shadow: 2px 2px 5px #d713fa;
+    position: relative;
+    z-index: 5;
+
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    height: 90px;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.header nav .logo img {
+    height: 95px;
+    width: 90px;
+    margin-left: -2px;
+    /* align-items: flex-end; */
+    position: relative;
+    top: 3px;
+
+
+
+}
+
+.nav-buttons {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    z-index: 3;
+}
+
+nav span button {
+    .kaushan-script-regular {
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    margin: 0 10px;
+    color: white;
+    border: none;
+    outline: none;
+    color: white;
+    background: none;
+
+    cursor: pointer;
+    font-weight: bold;
+    padding: 10px;
+
+}
+
+nav span button:hover {
+    background: #3f5dd8;
+    cursor: pointer;
+    transform: 1s;
+    font-weight: bold;
+    /* background: none; */
+
+
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown_content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    /* appear below the button */
+    left: 0;
+    background-color: rgba(24, 34, 176, 0.929);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    z-index: 10;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 240, 255, 0.98));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    /* Multiple Shadows for Depth */
+    box-shadow:
+        0px 15px 35px rgba(0, 0, 0, 0.3),
+        0px 5px 15px rgba(215, 19, 250, 0.2),
+        inset 0px 1px 0px rgba(255, 255, 255, 0.4);
+    /* Animation Setup */
+    opacity: 0;
+    transform: translateY(-20px) scale(0.9);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    overflow: hidden;
+}
+
+.dropdown_content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #d713fa, #3f5dd8, #d713fa);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.dropdown_content a {
+    color: #333;
+    padding: 15px 20px;
+    text-decoration: none;
+    display: block;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dropdown_content a:last-child {
+    border-bottom: none;
+}
+
+.dropdown_content a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(135deg, rgba(215, 19, 250, 0.1), rgba(63, 93, 216, 0.1));
+    transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: -1;
+}
+
+.dropdown_content a:hover {
+    color: #d713fa;
+    transform: translateX(8px);
+    text-shadow: 0 0 10px rgba(215, 19, 250, 0.3);
+    font-weight: 600;
+}
+
+.dropdown_content a:hover::before {
+    width: 100%;
+}
+
+.dropdown:hover .dropdown_content {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.dropdown button {
+    background: none;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 12px 20px;
+    position: relative;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.dropdown:hover button {
+    color: #d713fa;
+    text-shadow: 0 0 15px rgba(215, 19, 250, 0.8);
+    transform: scale(1.05) translateY(-2px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(215, 19, 250, 0.1));
+    box-shadow: 0 8px 25px rgba(215, 19, 250, 0.3);
+}
+
+.bg {
+    background: none;
+    /* remove the black background */
+    position: relative;
+    overflow: hidden;
+    min-height: 60vh;
+    /* give it proper height */
+}
+
+.bg img {
+    opacity: 0.5;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: block;
+}
+
+.bg h1 {
+    .kaushan-script-regular {
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    margin: 5px 0;
+    font-size: 40px;
+    text-shadow: 2px 2px 5px black;
+    padding: 3px;
+    letter-spacing: 3px;
+    /* position: absolute; */
+    z-index: 2;
+
+
+
+
+}
+
+.bg .text {
+    .kaushan-script-regular {
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    position: absolute;
+    inset: 0;
+    /* top:0; right:0; bottom:0; left:0 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px;
+    text-align: center;
+    z-index: 2;
+    color: white;
+}
+
+.bg h1::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 3px;
+    background: #d713fa;
+    transition: width 0.4s;
+    margin: auto;
+}
+
+.bg h1:hover::after {
+    width: 100%;
+}
+
+.map_section {
+    /* background-color: rgba(37, 37, 37, 0.9);  */
+    /* background-color: rgb(37, 37, 37); */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 70px;
+    /* Creates 50px gap between heading and map */
+    padding: 30px 0;
+}
+
+.map {
+
+    height: 400px;
+    width: 90%;
+    max-width: 900px;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.1);
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.map:hover {
+    transform: scale(1.02);
+}
+
+.typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #d713fa;
+    width: 0;
+
+    animation: typing 3s steps(20) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+    from {
+        width: 0
+    }
+
+    to {
+        width: 16ch
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent
+    }
+}
+
+.maphead {
+    .kaushan-script-regular {
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    font-size: 82px;
+    color: white;
+    margin-left: -8px;
+    text-shadow: 2px 2px 5px black;
+    /* background-image: url(./wh.jpg);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; */
+    z-index: 3;
+}
+
+body {
+    background-image: url('./npgc_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* keeps background fixed while scrolling */
+    margin: 0;
+    padding: 0;
+}
+
+footer {
+    background-color: #111;
+    /* dark footer */
+    color: #fff;
+    /* white text */
+    text-align: center;
+    /* center align text */
+    padding: 15px 0;
+    /* space inside */
+    font-size: 14px;
+    position: relative;
+    /* stays in flow */
+    bottom: 0;
+    width: 100%;
+}
